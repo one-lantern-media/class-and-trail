@@ -1,0 +1,44 @@
+/* Class & Trail tools (one-lantern-media/class-and-trail). Shared by every tool; loaded once by the footer loader.
+   Tokens come from the site head (--ct-*), with fallbacks so the file also works on its own test page. */
+.ctw{--i:var(--ct-ink,#14171B);--mu:var(--ct-muted,#5A626C);--sun:var(--ct-sun,#F2B632);--gy:var(--ct-gray,#6B7480);--bl:var(--ct-block,#F4F5F6);
+  --c1:var(--ct-c1,#17806A);--c2:var(--ct-c2,#2F62D9);--c3:var(--ct-c3,#B86A00);
+  --d:var(--ct-d,"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif);--m:var(--ct-m,"JetBrains Mono",ui-monospace,Menlo,monospace);
+  font-family:var(--ct-b,Inter,"Helvetica Neue",Arial,sans-serif);color:var(--i)}
+.ctw *{box-sizing:border-box}
+.ctw p{margin:0}
+.ctw-nw{white-space:nowrap}
+.ctw-eyebrow{font:500 .72rem/1.3 var(--m);text-transform:uppercase;letter-spacing:.08em;color:var(--mu)}
+.ctw-strip{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr);gap:24px;align-items:start}
+.ctw-left{display:grid;gap:12px}
+.ctw-q{font:900 clamp(1.6rem,2.6vw,2.2rem)/.98 var(--d);text-transform:uppercase;letter-spacing:-.01em;margin:0}
+.ctw-seg{display:flex;gap:6px;flex-wrap:wrap}
+.ctw-seg button{flex:1 1 auto;min-height:44px;padding:8px 12px;font:600 .88rem var(--ct-b,Inter,Arial,sans-serif);background:#fff;color:var(--i);border:1.5px solid #C9CED4;cursor:pointer}
+.ctw-seg button:focus-visible,.ctw select:focus-visible,.ctw a:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.ctw-seg button[aria-pressed="true"]{color:#fff}
+.ctw-seg .ctw-c1[aria-pressed="true"]{background:var(--c1);border-color:var(--c1)}
+.ctw-seg .ctw-c2[aria-pressed="true"]{background:var(--c2);border-color:var(--c2)}
+.ctw-seg .ctw-c3[aria-pressed="true"]{background:var(--c3);border-color:var(--c3)}
+.ctw select{width:100%;font:500 .95rem var(--ct-b,Inter,Arial,sans-serif);padding:10px 12px;min-height:44px;border:1.5px solid var(--i);background:#fff;color:var(--i);border-radius:0}
+.ctw-card{background:var(--bl);padding:14px;display:grid;gap:8px;border-left:6px solid var(--i)}
+.ctw-pill{justify-self:start;font:700 .74rem var(--d);text-transform:uppercase;letter-spacing:.05em;background:var(--i);color:#fff;padding:4px 9px}
+.ctw-pill.ctw-part{background:var(--sun);color:#14171B}.ctw-pill.ctw-none{background:var(--gy)}
+.ctw-mono{font:500 .78rem/1.4 var(--m)}
+.ctw-path{position:relative;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:18px 14px;padding-top:34px}
+.ctw-path::before{content:"";position:absolute;left:6px;right:6px;top:12px;border-top:3px dotted var(--i);opacity:.55}
+.ctw-stop{position:relative;display:grid;gap:5px;align-content:start;min-width:0}
+.ctw-stop p{font-size:.86rem;line-height:1.4}
+.ctw-stop b{font:800 1rem var(--d)}
+.ctw-dot{position:absolute;top:-30px;left:0;width:18px;height:18px;border-radius:50%;border:3px solid var(--i);background:#fff}
+.ctw-yes .ctw-dot{background:var(--i)}
+.ctw-lim .ctw-dot{background:var(--sun)}
+.ctw-nt .ctw-dot{border-style:dashed;border-color:var(--gy)}
+.ctw-k{font:700 .68rem var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.ctw-cite{font:500 .72rem var(--m);color:var(--mu)}
+.ctw-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.78rem;color:var(--mu);margin-top:16px}
+.ctw-legend span{display:inline-flex;align-items:center;gap:6px}
+.ctw-legend i{width:12px;height:12px;border-radius:50%;border:2.5px solid var(--i);display:inline-block}
+.ctw-legend .ctw-yes{background:var(--i)}.ctw-legend .ctw-lim{background:var(--sun)}.ctw-legend .ctw-ntl{border-style:dashed;border-color:var(--gy)}
+@media (max-width:980px){.ctw-strip{grid-template-columns:1fr}.ctw-path{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.ctw-path{grid-template-columns:1fr;padding-top:0;padding-left:34px}
+  .ctw-path::before{left:12px;right:auto;top:6px;bottom:6px;border-top:0;border-left:3px dotted var(--i)}
+  .ctw-dot{top:2px;left:-31px}}
