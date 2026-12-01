@@ -42,3 +42,22 @@
 @media (max-width:640px){.ctw-path{grid-template-columns:1fr;padding-top:0;padding-left:34px}
   .ctw-path::before{left:12px;right:auto;top:6px;bottom:6px;border-top:0;border-left:3px dotted var(--i)}
   .ctw-dot{top:2px;left:-31px}}
+
+/* Fit Finder */
+.ctf{--i:var(--ct-ink,#14171B);--mu:var(--ct-muted,#5A626C);--c2:var(--ct-c2,#2F62D9);--d:var(--ct-d,"Schibsted Grotesk",Arial,sans-serif);--m:var(--ct-m,"JetBrains Mono",ui-monospace,Menlo,monospace);display:grid;gap:14px;color:var(--i);font-family:var(--ct-b,Inter,Arial,sans-serif)}
+.ctf *{box-sizing:border-box}
+.ctf-head,.ctf-row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+.ctf-prog{height:10px;background:#fff}.ctf-prog i{display:block;height:100%;width:50%;background:var(--i)}
+.ctf-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ctf-step{background:#fff;padding:14px;display:grid;gap:8px;align-content:start;border-top:4px solid #C9CED4}
+.ctf-step.ctf-done{border-top-color:var(--i)}
+.ctf-k{font:700 .78rem var(--d);text-transform:uppercase;letter-spacing:.04em}
+.ctf-step output{font:800 1.4rem var(--d)}
+.ctf-step input[type=range]{width:100%;accent-color:var(--i)}
+.ctf .ctw-seg button{font-size:.8rem;padding:6px 8px;min-height:40px}
+.ctf .ctw-seg button[aria-pressed="true"]{background:var(--i);border-color:var(--i);color:#fff}
+.ctf-list{display:flex;flex-wrap:wrap;gap:8px}
+.ctf-chip{font:500 .82rem var(--ct-b,Inter,Arial,sans-serif);padding:7px 10px;background:#fff;border:1px solid #C9CED4;color:var(--i);text-decoration:none}
+a.ctf-chip:hover{border-color:var(--i)}
+.ctf-note{margin:0;font-size:.82rem;color:var(--mu)}
+@media (max-width:640px){.ctf-steps{grid-template-columns:1fr 1fr}}
