@@ -90,6 +90,16 @@
       ["lim", "Natural-surface trails", "Not on trails historically reserved for nonmotorized use, unless the authority allows.", "ORC 4511.522(C)(3)"],
       c === 3 ? ["lim", "Age 16+", "Class 3: 16 and older may operate.", "ORC 4511.522(D)(1)"] : ["yes", "Any age", "No state minimum age.", "ORC 4511.522(D)(1)"],
       c === 3 ? ["lim", "Helmet: all riders", "Class 3: all operators and passengers, any age.", "ORC 4511.522(D)(2)"] : ["nt", "Helmet", "Not traced yet: check your city.", ""]]; } },
+    GA: { name: "Georgia", slug: "georgia", pill: "Covered", checked: "Last checked 1 Dec 2026", stops: function (c) { return [
+      ["yes", "Bike lanes", "Georgia defines bike lanes as for bicycles and e-bikes.", "O.C.G.A. 40-1-1(6.1)"],
+      c === 3 ? ["lim", "Bike and shared-use paths", "Class 3: only on paths within or next to a highway, or where the path's manager allows it.", "O.C.G.A. 40-6-303(a)(2)"]
+              : ["yes", "Bike and shared-use paths", "Allowed where bicycles are allowed, unless the path's manager prohibits it.", "O.C.G.A. 40-6-303(a)(1)"],
+      ["lim", "Natural-surface trails", "Trails made for nonmotorized use are set by the land manager.", "O.C.G.A. 40-6-303(a)(3)"],
+      ["nt", "Sidewalks", "Not traced yet: check your city.", ""],
+      c === 3 ? ["lim", "Age 15+", "Class 3: 15 and older may operate; a younger person may ride as a passenger on a Class 3 built for passengers.", "O.C.G.A. 40-6-303(b)"]
+              : ["yes", "Any age", "No state minimum age.", "O.C.G.A. 40-6-303(b)"],
+      c === 3 ? ["lim", "Helmet: all riders", "Class 3: every rider and passenger, any age.", "O.C.G.A. 40-6-303(c)"]
+              : ["lim", "Helmet under 16", "Riders and passengers under 16 (the bicycle helmet rule).", "O.C.G.A. 40-6-296(d); 40-6-301"]]; } },
     PA: { name: "Pennsylvania", slug: "pennsylvania", pill: "Partial: own definition", partPill: true, noClass: true, stops: function () { return [
       ["lim", "Its own definition", "Pennsylvania doesn't use Class 1, 2 and 3. A \"pedalcycle with electric assist\" has a motor of 750 W or less and goes no more than 20 mph on motor power alone.", "75 Pa.C.S. §102"],
       ["lim", "Under 16", "May not operate a pedalcycle with electric assist.", "75 Pa.C.S. §3514"],
@@ -103,7 +113,7 @@
       c === 3 ? ["lim", "Age 16+", "Class 3: 16 and older on any street, highway or path.", "42-4-1412(15)(a)"] : ["yes", "Any age", "No state minimum age.", "42-4-1412(15)(a)"],
       c === 3 ? ["lim", "Helmet under 18", "Class 3: riders and passengers under 18.", "42-4-1412(15)(b)"] : ["nt", "Helmet", "Not traced yet: check your city.", ""]]; } }
   };
-  var ORDER = ["AZ", "CA", "FL", "IL", "MI", "NJ", "NY", "OH", "OR", "TX", "UT", "WA", "CO", "MA", "PA"];
+  var ORDER = ["AZ", "CA", "FL", "GA", "IL", "MI", "NJ", "NY", "OH", "OR", "TX", "UT", "WA", "CO", "MA", "PA"];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function label(k) { return k === "yes" ? "Allowed" : k === "lim" ? "Rule applies" : "Check locally"; }
 
@@ -135,7 +145,7 @@
           (s.part ? "Some rules are traced; the state page lists what is and isn't yet." : "We haven't traced " + esc(s.name) + "'s rules yet, so we won't guess. Check the state transportation department.") + "</p>" +
           (s.part && s.slug && !fixed ? '<a href="/page/states/' + s.slug + '">Read the ' + esc(s.name) + " page</a>" : "");
       } else {
-        h += '<span class="ctw-pill' + (s.partPill ? " ctw-part" : "") + '">' + state + " · " + esc(s.pill) + '</span><span class="ctw-mono">' + CHECKED + "</span>" + (s.note ? '<span class="ctw-mono"><b>' + esc(s.note) + "</b></span>" : "") +
+        h += '<span class="ctw-pill' + (s.partPill ? " ctw-part" : "") + '">' + state + " · " + esc(s.pill) + '</span><span class="ctw-mono">' + esc(s.checked || CHECKED) + "</span>" + (s.note ? '<span class="ctw-mono"><b>' + esc(s.note) + "</b></span>" : "") +
           "<p>Summary of state law with links. Not legal advice; local rules can differ.</p>" + (fixed ? "" : '<a href="/page/states/' + s.slug + '">Read the ' + esc(s.name) + " page</a>");
       }
       h += "</div></div><div>";
