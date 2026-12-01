@@ -151,5 +151,5 @@
     }
     render();
   }
-  document.querySelectorAll(".ct-slot-where-can-i-ride").forEach(function (h) { if (!h.getAttribute("data-ctw")) { h.setAttribute("data-ctw", "1"); mount(h); } });
+  document.querySelectorAll(".ct-slot-where-can-i-ride").forEach(function (h) { if (!h.getAttribute("data-ctw")) { h.setAttribute("data-ctw", "1"); h.setAttribute("data-clarity-mask", "true"); h.setAttribute("data-tool", "where-can-i-ride"); mount(h); } });
 })();

@@ -45,5 +45,5 @@
     root.querySelector("#ctf-h").addEventListener("input", run); root.querySelector("#ctf-l").addEventListener("input", run);
     seg("ctf-c", "c"); seg("ctf-t", "t"); run();
   }
-  document.querySelectorAll(".ct-slot-fit-finder").forEach(function (h) { if (!h.getAttribute("data-ctf")) { h.setAttribute("data-ctf", "1"); mount(h); } });
+  document.querySelectorAll(".ct-slot-fit-finder").forEach(function (h) { if (!h.getAttribute("data-ctf")) { h.setAttribute("data-ctf", "1"); h.setAttribute("data-clarity-mask", "true"); h.setAttribute("data-tool", "fit-finder"); mount(h); } });
 })();
