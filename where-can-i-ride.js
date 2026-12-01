@@ -1,9 +1,9 @@
 /* Class & Trail · "Where can a Class X e-bike ride?" (one-lantern-media/class-and-trail)
    Mounts into any element with class "ct-slot-where-can-i-ride". Optional fixed state: add class "ct-state-tx" (etc.).
-   No outside requests; nothing a visitor picks is sent anywhere. Rows come from the Reviewer-GO state pages (1 Dec 2026).
+   No outside requests; nothing a visitor picks is sent anywhere. Rows come from the Reviewer-GO state pages (1 Dec 2026). v2: FL, WA, NY, OR, AZ, MI, OH rows; CO and PA Partial rows; MA Partial with link.
    New Jersey is shown by its own categories, never by class (Reviewer and Content Chef rule). */
 (function () {
-  var CHECKED = "Last checked 30 Nov 2026";
+  var CHECKED = "Last checked 30 Nov to 1 Dec 2026";
   var ST = {
     TX: { name: "Texas", slug: "texas", pill: "Covered", stops: function (c) { return [
       ["yes", "Roads", "The state and cities may not ban e-bikes on highways used mainly by motor vehicles.", "Transp. Code §551.106(a)"],
@@ -40,10 +40,70 @@
       ["lim", "Registration", "Registration required; check the NJ Motor Vehicle Commission (MVC) for when it applies to you.", "P.L.2025, c.285"],
       ["nt", "Roads, bike lanes and paths", "Not traced yet: check the town, county or park.", ""],
       ["nt", "Helmet", "Not traced yet: check the NJ Motor Vehicle Commission.", ""]]; } },
-    NY: { name: "New York", part: true }, CO: { name: "Colorado", none: true }, FL: { name: "Florida", none: true },
-    WA: { name: "Washington", none: true }, MA: { name: "Massachusetts", none: true }
+    FL: { name: "Florida", slug: "florida", pill: "Covered", stops: function (c) { return [
+      ["yes", "Roads, lanes and paths", "Wherever bicycles are allowed, including streets, shoulders, bike lanes, and bicycle or multiuse paths.", "Fla. Stat. 316.20655(7)"],
+      ["lim", "Local limits", "Local governments may regulate e-bikes on streets and sidewalks; path, trail, beach and dune managers may restrict or prohibit them.", "316.20655(1)"],
+      ["lim", "Helmet under 16", "Riders and passengers under 16 (the bicycle helmet rule).", "316.2065(3)(d); 316.20655(1)"],
+      ["yes", "Any age", "No state minimum age; a local government may set minimum ages by ordinance.", "316.20655(8)"],
+      ["yes", "No license", "No license, registration or title.", "316.20655(2)"]]; } },
+    WA: { name: "Washington", slug: "washington", pill: "Covered", stops: function (c) { return [
+      ["yes", "Roads", "E-bikes may use highways to the same extent as bicycles.", "RCW 46.61.710(6)"],
+      c === 3 ? ["lim", "Shared-use paths", "Class 3: not on shared-use paths unless a local jurisdiction allows it.", "RCW 46.61.710"]
+              : ["yes", "Shared-use paths", "Allowed; local jurisdictions and state agencies may restrict or regulate them.", "RCW 46.61.710"],
+      c === 3 ? ["lim", "Sidewalks", "Class 3: not allowed, unless there's no alternative or a local ordinance allows it.", "RCW 46.61.710(3)"]
+              : ["nt", "Sidewalks", "Not traced yet: check your city.", ""],
+      ["lim", "Natural-surface trails", "No e-bikes on nonmotorized natural-surface trails unless the managing agency allows them.", "RCW 46.61.710(9)"],
+      c === 3 ? ["lim", "Age 16+", "Class 3: 16 and older may operate.", "RCW 46.20.500(3)"] : ["yes", "Any age", "No state minimum age.", "RCW 46.20.500(3)"],
+      ["nt", "Helmet", "Not traced yet: check your city or county.", ""]]; } },
+    NY: { name: "New York", slug: "new-york", pill: "Covered", stops: function (c) { return [
+      c === 3 ? ["lim", "Class 3 is different here", "A 25 mph throttle class, only in a city of 1 million or more; prohibited anywhere else.", "VTL §102-c(c); §1242(10)"]
+              : ["lim", "Roads", "Only on highways with a posted limit of 30 mph or less, unless local law says otherwise.", "VTL §1242(8)"],
+      ["lim", "Sidewalks", "Not allowed, unless a local law allows it.", "VTL §1242(5)"],
+      ["lim", "Public lands and greenways", "Not allowed unless designated and posted for e-bikes.", "VTL §1242(4)"],
+      ["lim", "Age 16+", "16 and older may operate.", "VTL §1242(2)"],
+      c === 3 ? ["lim", "Helmet: all operators", "All Class 3 operators.", "VTL §1238"] : ["lim", "Helmet ages 1 to 13", "Operators and passengers aged 1 to 13.", "VTL §1238"]]; } },
+    MA: { name: "Massachusetts", slug: "massachusetts", part: true },
+    OR: { name: "Oregon", slug: "oregon", pill: "Covered", note: "A 2026 age change: start date to confirm", stops: function (c) { return [
+      ["yes", "Treated as a bicycle", "A bicycle, not a motor vehicle, unless a statute says otherwise.", "ORS 814.405"],
+      ["lim", "Sidewalks", "Riding an e-bike on a sidewalk is an offense.", "ORS 814.405"],
+      ["nt", "Bike lanes and paths", "Not traced yet: check ODOT and the path's manager.", ""],
+      c === 1 ? ["lim", "Age 16+ (current statute)", "A 2026 law changes Class 1 to 14 and older; start date to confirm. Check Oregon DMV.", "ORS 807.020(15); Oregon Laws 2026 ch. 101"]
+              : ["lim", "Age 16+", "16 and older may operate.", "ORS 807.020(15)"],
+      ["lim", "Helmet under 16", "Riders under 16, and riders carrying a passenger under 16.", "ORS 814.486; ORS 814.405"]]; } },
+    AZ: { name: "Arizona", slug: "arizona", pill: "Covered", stops: function (c) { return [
+      ["yes", "Treated as a bicycle", "Riders have the rights, privileges and duties of a person riding a bicycle.", "ARS 28-819(A)"],
+      ["yes", "No license", "No title, registration, license or insurance.", "ARS 28-819(B)"],
+      c === 3 ? ["lim", "Bicycle and multiuse paths", "Class 3: not allowed unless the path is within or next to a road, or the agency allows it.", "ARS 28-819(D), (E)"]
+              : ["yes", "Bicycle and multiuse paths", "Allowed; a local authority or state agency may prohibit them on its paths.", "ARS 28-819(D)"],
+      ["nt", "Age", "Not traced yet: check Arizona DPS or your city.", ""],
+      ["nt", "Helmet", "Not traced yet: check Arizona DPS or your city.", ""]]; } },
+    MI: { name: "Michigan", slug: "michigan", pill: "Covered", stops: function (c) { return [
+      ["yes", "Roads and bike lanes", "Any part of a highway open to bicycles, including bike lanes and the shoulder.", "MCL 257.662a(6)"],
+      c === 1 ? ["yes", "Paved and rail trails", "Allowed on paved, limestone and rail trails; the managing authority may regulate or prohibit.", "MCL 257.662a(8), (9)"]
+              : ["lim", "Paved and rail trails", "Only if the managing authority allows.", "MCL 257.662a(8), (9)"],
+      ["lim", "Natural-surface trails", "Not on nonmotorized natural-surface trails unless the managing authority allows.", "MCL 257.662a(10)"],
+      c === 3 ? ["lim", "Age 14+", "Class 3: 14 and older may operate.", "MCL 257.662a(4)(a)"] : ["yes", "Any age", "No state minimum age.", "MCL 257.662a(4)(a)"],
+      c === 3 ? ["lim", "Helmet under 18", "Class 3: operators and passengers under 18.", "MCL 257.662a(4)(b)"] : ["nt", "Helmet", "Not traced yet: check your city.", ""]]; } },
+    OH: { name: "Ohio", slug: "ohio", pill: "Covered", stops: function (c) { return [
+      c === 3 ? ["lim", "Bike and shared-use paths", "Class 3: not allowed unless the path is within or next to a highway, or the authority allows it.", "ORC 4511.522(C)(2)"]
+              : ["yes", "Bike and shared-use paths", "Allowed unless the local authority or state agency prohibits them.", "ORC 4511.522(C)(1)"],
+      ["lim", "Natural-surface trails", "Not on trails historically reserved for nonmotorized use, unless the authority allows.", "ORC 4511.522(C)(3)"],
+      c === 3 ? ["lim", "Age 16+", "Class 3: 16 and older may operate.", "ORC 4511.522(D)(1)"] : ["yes", "Any age", "No state minimum age.", "ORC 4511.522(D)(1)"],
+      c === 3 ? ["lim", "Helmet: all riders", "Class 3: all operators and passengers, any age.", "ORC 4511.522(D)(2)"] : ["nt", "Helmet", "Not traced yet: check your city.", ""]]; } },
+    PA: { name: "Pennsylvania", slug: "pennsylvania", pill: "Partial: own definition", partPill: true, noClass: true, stops: function () { return [
+      ["lim", "Its own definition", "Pennsylvania doesn't use Class 1, 2 and 3. A \"pedalcycle with electric assist\" has a motor of 750 W or less and goes no more than 20 mph on motor power alone.", "75 Pa.C.S. §102"],
+      ["lim", "Under 16", "May not operate a pedalcycle with electric assist.", "75 Pa.C.S. §3514"],
+      ["nt", "Helmet", "Not traced yet: check PennDOT.", ""],
+      ["nt", "Sidewalks", "Not traced yet: check PennDOT and your town.", ""],
+      ["nt", "Paths and trails", "Not traced yet: check the path's manager.", ""]]; } },
+    CO: { name: "Colorado", slug: "colorado", pill: "Partial", partPill: true, note: "From the 2017 act; later amendments (2018, 2022, 2025) don't change these rows; current statute text not yet confirmed", stops: function (c) { return [
+      ["yes", "Not a motor vehicle", "E-bikes aren't motor vehicles and aren't registered.", "42-1-102(58)"],
+      c === 3 ? ["lim", "Bike and pedestrian paths", "Class 3: not on a path unless it's within a street or highway, or the local authority permits it.", "42-4-1412(14)"]
+              : ["yes", "Bike and pedestrian paths", "May ride where bicycles are allowed; a local authority may prohibit them on its paths.", "42-4-1412(14)"],
+      c === 3 ? ["lim", "Age 16+", "Class 3: 16 and older on any street, highway or path.", "42-4-1412(15)(a)"] : ["yes", "Any age", "No state minimum age.", "42-4-1412(15)(a)"],
+      c === 3 ? ["lim", "Helmet under 18", "Class 3: riders and passengers under 18.", "42-4-1412(15)(b)"] : ["nt", "Helmet", "Not traced yet: check your city.", ""]]; } }
   };
-  var ORDER = ["TX", "CA", "IL", "UT", "NJ", "NY", "CO", "FL", "WA", "MA"];
+  var ORDER = ["AZ", "CA", "FL", "IL", "MI", "NJ", "NY", "OH", "OR", "TX", "UT", "WA", "CO", "MA", "PA"];
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function label(k) { return k === "yes" ? "Allowed" : k === "lim" ? "Rule applies" : "Check locally"; }
 
@@ -72,13 +132,14 @@
       h += '<div class="ctw-card" aria-live="polite">';
       if (s.none || s.part) {
         h += '<span class="ctw-pill ' + (s.part ? "ctw-part" : "ctw-none") + '">' + state + " · " + (s.part ? "Partial" : "Not covered yet") + "</span><p>" +
-          (s.part ? "Some rules are traced; the state page lists what is and isn't yet." : "We haven't traced " + esc(s.name) + "'s rules yet, so we won't guess. Check the state transportation department.") + "</p>";
+          (s.part ? "Some rules are traced; the state page lists what is and isn't yet." : "We haven't traced " + esc(s.name) + "'s rules yet, so we won't guess. Check the state transportation department.") + "</p>" +
+          (s.part && s.slug && !fixed ? '<a href="/page/states/' + s.slug + '">Read the ' + esc(s.name) + " page</a>" : "");
       } else {
-        h += '<span class="ctw-pill">' + state + " · " + esc(s.pill) + '</span><span class="ctw-mono">' + CHECKED + "</span>" + (s.note ? '<span class="ctw-mono"><b>' + esc(s.note) + "</b></span>" : "") +
+        h += '<span class="ctw-pill' + (s.partPill ? " ctw-part" : "") + '">' + state + " · " + esc(s.pill) + '</span><span class="ctw-mono">' + CHECKED + "</span>" + (s.note ? '<span class="ctw-mono"><b>' + esc(s.note) + "</b></span>" : "") +
           "<p>Summary of state law with links. Not legal advice; local rules can differ.</p>" + (fixed ? "" : '<a href="/page/states/' + s.slug + '">Read the ' + esc(s.name) + " page</a>");
       }
       h += "</div></div><div>";
-      var rows = (s.none || s.part) ? [] : s.stops(cls);
+      var rows = (s.none || (s.part && !s.stops)) ? [] : s.stops(cls);
       h += '<div class="ctw-path" style="--n:' + Math.max(rows.length, 1) + '">';
       if (!rows.length) h += '<div class="ctw-stop ctw-nt"><span class="ctw-dot"></span><span class="ctw-k">No route yet</span><b>' + esc(s.name) + "</b><p>No guessed rules.</p></div>";
       rows.forEach(function (r) { h += '<div class="ctw-stop ctw-' + r[0] + '"><span class="ctw-dot"></span><span class="ctw-k">' + label(r[0]) + "</span><b>" + esc(r[1]) + "</b><p>" + esc(r[2]) + "</p>" + (r[3] ? '<span class="ctw-cite">' + esc(r[3]) + "</span>" : "") + "</div>"; });

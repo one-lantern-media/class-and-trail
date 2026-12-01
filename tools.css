@@ -61,3 +61,5 @@
 a.ctf-chip:hover{border-color:var(--i)}
 .ctf-note{margin:0;font-size:.82rem;color:var(--mu)}
 @media (max-width:640px){.ctf-steps{grid-template-columns:1fr 1fr}}
+.ctf-chip.ctf-x{border-color:#B86A00}
+.ctf-xn{color:#8A5000;font-size:.76rem}
