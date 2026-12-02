@@ -18,7 +18,7 @@
       '</div><div class="ctf-list" id="ctf-list" aria-live="polite"></div>' +
       '<p class="ctf-note">A bike counts for a class when its maker lists that class as a setting. Check your state\'s rules on switching. Bikes marked \u201chas a mode beyond Class 1\u20133\u201d have a maker-stated mode outside the three classes.</p></div>';
     var root = host.firstChild;
-    var q = new URLSearchParams(location.search), qh = parseInt(q.get("h"), 10), ql = parseInt(q.get("l"), 10), linked = false;
+    var q = new URLSearchParams(location.hash.replace(/^#/, "")), q2 = new URLSearchParams(location.search), qh = parseInt(q.get("h") || q2.get("h"), 10), ql = parseInt(q.get("l") || q2.get("l"), 10), linked = false;
     if (qh >= 56 && qh <= 80) { root.querySelector("#ctf-h").value = qh; linked = true; }
     if (ql >= 120 && ql <= 500) { root.querySelector("#ctf-l").value = Math.round(ql / 10) * 10; linked = true; }
     function seg(id, key) {
