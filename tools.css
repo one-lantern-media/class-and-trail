@@ -77,3 +77,20 @@ a.ctf-chip:hover{border-color:var(--i)}
 .ksp-b .p{background:#14171B;color:#fff}.ksp-b .s{color:#14171B;background:#fff}
 .ksp-h{font-size:.8rem;color:#5A626C;margin:12px 0 0}
 @media(max-width:760px){.ksp{grid-template-columns:1fr}}
+/* Folding Fit (draft 8 Dec 2026) */
+.ctff-dims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ctff-dims label{display:grid;gap:4px;font:500 .78rem var(--m)}
+.ctff-dims input{width:100%;min-height:44px;font:600 1rem var(--ct-b,Inter,Arial,sans-serif);padding:8px;border:1.5px solid #C9CED4;background:#fff;color:var(--i)}
+.ctff-dims input:focus-visible,.ctff-chk input:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.ctff-chk{display:flex;align-items:center;gap:8px;font-size:.85rem;min-height:44px}
+.ctff-chk input{width:20px;height:20px}
+.ctff input[type=range]:disabled{opacity:.4}
+.ctff-g{font:800 1rem/1.15 var(--d);text-transform:uppercase;letter-spacing:.02em;margin:10px 0 6px}
+.ctff-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ctff-card{background:#fff;border:1px solid #C9CED4;padding:12px;display:grid;gap:4px;font-size:.85rem;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.ctff-card a{font:700 .95rem var(--d);color:var(--i);text-decoration:underline;text-underline-offset:3px;min-height:24px}
+.ctff-why{color:#8A4B00;font-weight:600}
+.ctff-hint{margin:0;color:var(--mu)}
+.ctff-more summary{cursor:pointer;font:700 .85rem var(--m);min-height:44px;display:flex;align-items:center}
+.ctff .ctf-steps{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.3fr)}
+@media (max-width:760px){.ctff .ctf-steps{grid-template-columns:minmax(0,1fr)}}
