@@ -5,7 +5,7 @@
   function ft(i) { return Math.floor(i / 12) + "'" + (i % 12) + '"'; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function mount(host) {
-    var st = { h: 68, l: 240, c: null, t: null };
+    var st = { h: 68, l: 240, c: null, t: null, all: false }, SHOW = 8;
     host.innerHTML = '<div class="ctf"><div class="ctf-head"><span class="ctw-eyebrow">Fit Finder</span><span class="ctw-eyebrow">Uses only what each maker states</span></div>' +
       '<h2 class="ctw-q">Which <span class="ctw-nw">e-bike</span> fits me?</h2>' +
       '<div class="ctf-row"><span id="ctf-step"></span><span id="ctf-n" aria-live="polite"></span></div>' +
@@ -15,7 +15,7 @@
       '<div class="ctf-step ctf-done"><label class="ctf-k" for="ctf-l">Rider + cargo</label><output id="ctf-ol"></output><input id="ctf-l" type="range" min="120" max="500" step="10" value="240"></div>' +
       '<div class="ctf-step" id="ctf-sc"><span class="ctf-k">Class allowed where you ride</span><div class="ctw-seg" id="ctf-c" role="group" aria-label="Class allowed"><button type="button" value="1" aria-pressed="false">1 only</button><button type="button" value="2" aria-pressed="false">Up to 2</button><button type="button" value="3" aria-pressed="false">Any</button></div></div>' +
       '<div class="ctf-step" id="ctf-st"><span class="ctf-k">Throttle</span><div class="ctw-seg" id="ctf-t" role="group" aria-label="Throttle"><button type="button" value="any" aria-pressed="false">Either</button><button type="button" value="yes" aria-pressed="false">Maker says yes</button></div></div>' +
-      '</div><div class="ctf-list" id="ctf-list" aria-live="polite"></div>' +
+      '</div><div class="ctf-list" id="ctf-list" aria-live="polite"></div><button type="button" class="ctf-all" id="ctf-all" aria-controls="ctf-list" aria-expanded="false" hidden>Show all bikes that fit</button>' +
       '<p class="ctf-note">A bike counts for a class when its maker lists that class as a setting. Check your state\'s rules on switching. Bikes marked \u201chas a mode beyond Class 1\u20133\u201d have a maker-stated mode outside the three classes.</p></div>';
     var root = host.firstChild;
     var q = new URLSearchParams(location.hash.replace(/^#/, "")), q2 = new URLSearchParams(location.search), qh = parseInt(q.get("h") || q2.get("h"), 10), ql = parseInt(q.get("l") || q2.get("l"), 10), linked = false;
@@ -42,11 +42,15 @@
         return true;
       });
       root.querySelector("#ctf-n").textContent = m.length + (m.length === 1 ? " e-bike fits" : " e-bikes fit");
-      root.querySelector("#ctf-list").innerHTML = m.length ? m.map(function (b) { return '<a class="ctf-chip' + (b.x ? ' ctf-x' : '') + '" href="/e-bikes/' + esc(b.s) + '">' + esc(b.m) + " " + esc(b.n) + (b.x ? ' <span class="ctf-xn">· has a mode beyond Class 1–3 (maker)</span>' : '') + "</a>"; }).join("")
+      root.querySelector("#ctf-list").innerHTML = m.length ? m.map(function (b, i) { return '<a class="ctf-chip' + (b.x ? ' ctf-x' : '') + (i >= SHOW ? ' ctf-more' : '') + '" href="/e-bikes/' + esc(b.s) + '">' + esc(b.m) + " " + esc(b.n) + (b.x ? ' <span class="ctf-xn">· has a mode beyond Class 1–3 (maker)</span>' : '') + "</a>"; }).join("")
         : '<span class="ctf-chip">No bike on the shelf states that fit. Try another height or load.</span>';
+      var ab = root.querySelector("#ctf-all"); ab.hidden = m.length <= SHOW; root.classList.toggle("ctf-open", st.all);
+      ab.setAttribute("aria-expanded", String(st.all)); ab.textContent = st.all ? "Show fewer" : "Show all bikes that fit";
     }
     root.querySelector("#ctf-h").addEventListener("input", run); root.querySelector("#ctf-l").addEventListener("input", run);
-    seg("ctf-c", "c"); seg("ctf-t", "t"); run();
+    seg("ctf-c", "c"); seg("ctf-t", "t");
+    root.querySelector("#ctf-all").addEventListener("click", function () { st.all = !st.all; run(); });
+    run();
     if (linked && !document.querySelector("[data-ctf-scrolled]")) { host.setAttribute("data-ctf-scrolled", "1"); host.scrollIntoView({ block: "start" }); }
   }
   document.querySelectorAll(".ct-slot-fit-finder").forEach(function (h) { if (!h.getAttribute("data-ctf")) { h.setAttribute("data-ctf", "1"); h.setAttribute("data-clarity-mask", "true"); h.setAttribute("data-tool", "fit-finder"); mount(h); } });
