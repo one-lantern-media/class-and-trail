@@ -98,3 +98,28 @@ a.ctf-chip:hover{border-color:var(--i)}
 .ctff-more summary{cursor:pointer;font:700 .85rem var(--m);min-height:44px;display:flex;align-items:center}
 .ctff .ctf-steps{grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1.3fr)}
 @media (max-width:760px){.ctff .ctf-steps{grid-template-columns:minmax(0,1fr)}}
+/* Spec Compare (draft 14 Dec 2026) */
+.ctc-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ctc-pick{background:#fff;padding:12px;display:grid;gap:6px;border-top:4px solid var(--i);min-width:0}
+.ctc-pick select{width:100%;min-height:44px;font:500 .92rem var(--ct-b,Inter,Arial,sans-serif);padding:8px 10px;border:1.5px solid var(--i);background:#fff;color:var(--i);border-radius:0}
+.ctc-pick select:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.ctc-opt{font-weight:500;text-transform:none;color:var(--mu)}
+.ctc-t{background:#fff;border:1.5px solid var(--i)}
+.ctc-r{display:grid;grid-template-columns:minmax(150px,.8fr) repeat(var(--n,2),minmax(0,1fr));border-top:1px solid #DDE1E5}
+.ctc-r>span{padding:10px 12px;font-size:.88rem;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.ctc-l{font:700 .74rem/1.35 var(--m);text-transform:uppercase;letter-spacing:.04em;color:var(--mu);background:#F4F5F6}
+.ctc-hd{border-top:0;position:sticky;top:0;z-index:1;background:#fff;border-bottom:2px solid var(--i)}
+.ctc-hd a{display:grid;font:800 1.02rem/1.15 var(--d);color:var(--i);text-decoration:underline;text-underline-offset:3px}
+.ctc-hd small{font:500 .7rem var(--m);text-transform:uppercase;letter-spacing:.06em;color:var(--mu);text-decoration:none}
+.ctc-same>span.ctc-v{color:var(--mu)}
+.ctc-na{color:var(--mu);font-size:.8rem}
+.ctc-ft{border-top:2px solid var(--i)}
+.ctc-ft .ctc-v{display:grid;gap:4px;align-content:start}
+.ctc-go{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;background:var(--i);color:#fff;font:700 .85rem var(--d);text-decoration:none;justify-self:start}
+.ctc-go:focus-visible,.ctc-hd a:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.ctc-ft small{font:500 .72rem var(--m);color:var(--mu)}
+@media (max-width:760px){.ctc-picks{grid-template-columns:minmax(0,1fr)}
+  .ctc-r{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+  .ctc-r>.ctc-l{grid-column:1/-1;padding:8px 10px 2px;background:#F4F5F6}
+  .ctc-hd>.ctc-l{display:none}
+  .ctc-r>span{padding:8px 10px;font-size:.84rem}}
